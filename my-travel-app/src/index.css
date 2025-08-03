@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Use CSS variables + a manual gradient so you don’t have to extend Tailwind’s colors */
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --primary: 142 76% 36%;
+    --secondary: 217 91% 60%;
+    --accent: 43 96% 56%;
+  }
+
+  body {
+    /* manual gradient using your vars: */
+    background: linear-gradient(
+      to bottom right,
+      hsl(var(--primary)),
+      hsl(var(--secondary)),
+      hsl(var(--accent))
+    );
+    color: hsl(var(--foreground));
+    font-family: sans-serif;
+  }
+}
